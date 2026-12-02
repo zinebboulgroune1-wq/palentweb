@@ -54,3 +54,9 @@
 - كلمة المرور لا تُحفظ في أي ملف. تبقى فقط في متغيرات Railway.
 - عدة محاولات دخول خاطئة تقفل الدخول ١٥ دقيقة.
 - إذا أردت إبقاء الموقع على GitHub Pages وتشغيل الخادم فقط على Railway: ضع رابط Railway في `apiBase` داخل `SITE_CONFIG` في `index.html`، وأضف رابط موقعك في المتغير `ALLOWED_ORIGINS`. الأسهل والأفضل أن يكون كل شيء على Railway.
+
+## SEO (Google)
+- `public/index.html` includes the title, description, canonical, Open Graph/Twitter tags and JSON-LD (ProfessionalService + WebSite).
+- `public/robots.txt` and `public/sitemap.xml` are served at `/robots.txt` and `/sitemap.xml` (submit the sitemap in Google Search Console).
+- `public/og-image.png` is the preview image shown when the link is shared on WhatsApp/Facebook.
+- The intro-film music is a separate file (`public/film-music.mp3`) and only loads when played; HTML/CSS/JS are served gzip-compressed.

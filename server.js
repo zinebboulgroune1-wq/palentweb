@@ -201,6 +201,9 @@ async function admin(req, res, url) {
 
 /* ---------------- static ---------------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json' };
+const zlib = require('zlib');
+const GZIP_EXT = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt', '.xml', '.webmanifest']);
+const GZ_CACHE = new Map();
 const BASE_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()' };
 function serveFile(req, res, file, extra = {}) {
   fs.stat(file, (err, st) => {
@@ -208,6 +211,11 @@ function serveFile(req, res, file, extra = {}) {
     const ext = path.extname(file).toLowerCase(), etag = `"${st.size}-${st.mtimeMs | 0}"`;
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, Object.assign({ ETag: etag }, BASE_HEADERS)); return res.end() }
     const h = Object.assign({ 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size, ETag: etag, 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400' }, BASE_HEADERS, extra);
+    if (GZIP_EXT.has(ext) && st.size > 1024 && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      const key = file + etag; let gz = GZ_CACHE.get(key);
+      if (!gz) { try { gz = zlib.gzipSync(fs.readFileSync(file), { level: 9 }); GZ_CACHE.set(key, gz) } catch (e) { gz = null } }
+      if (gz) { h['Content-Encoding'] = 'gzip'; h['Content-Length'] = gz.length; h.Vary = 'Accept-Encoding'; res.writeHead(200, h); return res.end(req.method === 'HEAD' ? undefined : gz) }
+    }
     res.writeHead(200, h); if (req.method === 'HEAD') return res.end(); fs.createReadStream(file).pipe(res);
   });
 }
