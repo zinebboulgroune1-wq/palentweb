@@ -208,14 +208,105 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
 }
 @media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:22px}.kpi svg.sp{display:none}.top h2{font-size:16px}.upd{display:none}.chart{height:210px}.brow{grid-template-columns:62px minmax(0,1fr)}.brow .qa{grid-column:1/-1;justify-content:flex-start}.kv div{grid-template-columns:96px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- analytics additions ---- */
+.kpis.k8{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media (max-width:1380px){.kpis.k8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.kpis.k8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi .hint{font-size:11px;color:var(--t3)}
+.tw{overflow:auto;-webkit-overflow-scrolling:touch}
+.tbl.dt th,.tbl.dt td{white-space:nowrap}
+.tbl.dt td.num,.tbl.dt th.num{text-align:end;font-family:var(--mono);font-size:12.5px}
+.tbl.dt tr{cursor:default}.tbl.dt tr.click{cursor:pointer}
+.tbl .src{display:inline-flex;align-items:center;gap:8px}
+.sico{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;flex:none;font:600 10.5px var(--mono);color:#fff;text-transform:uppercase}
+.meter{display:inline-block;width:56px;height:5px;border-radius:3px;background:var(--s3);vertical-align:middle;margin-inline-start:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ac);border-radius:3px}
+html[dir="rtl"] .meter i{margin-inline-start:auto}
+.chip2{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border-radius:var(--r1);font-size:11.5px;font-weight:500;white-space:nowrap;background:var(--s3);color:var(--t2)}
+.chip2.ok{background:var(--oks);color:var(--ok)}.chip2.ac{background:var(--acs);color:var(--ac2)}.chip2.wa{background:rgba(37,211,102,.12);color:#25D366}.chip2.vio{background:rgba(167,139,250,.14);color:var(--vio)}.chip2.warn{background:var(--was);color:var(--wa)}
+.chip2 svg{width:12px;height:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 0 var(--ok);animation:ping 2s infinite;flex:none}
+.path{display:inline-flex;align-items:center;gap:6px;color:var(--t2);font-size:12.5px}
+.path b{font-weight:500;color:var(--t1)}
+.sub2{font-size:11.5px;color:var(--t3)}
+.cell2{display:grid;gap:1px;line-height:1.35}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters select{height:34px;font-size:13px;padding:0 8px;max-width:180px}
+.filters label.ck{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--ln2);border-radius:var(--r2);background:var(--bg2);font-size:13px;color:var(--t2);cursor:pointer}
+.filters label.ck input{height:auto;width:15px;accent-color:var(--ac)}
+.more{display:flex;justify-content:center;padding:14px}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.donut svg{width:150px;height:150px;direction:ltr}
+@media (max-width:560px){.donut{grid-template-columns:1fr}.donut svg{margin:auto}}
+.heat{display:grid;grid-template-columns:42px repeat(24,minmax(0,1fr));gap:3px;direction:ltr;font:400 10.5px var(--mono);color:var(--t3);align-items:center}
+.heat i{aspect-ratio:1/1;border-radius:3px;background:var(--ac)}
+.heat span{white-space:nowrap}
+.hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.hist div{flex:1;display:grid;gap:6px;justify-items:center;align-content:end;height:100%;font-size:11.5px;color:var(--t3)}
+.hist i{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--ac),var(--ac3));min-height:2px;transition:height .8s var(--ease)}
+.hist b{font:500 11.5px var(--mono);color:var(--t2)}
+/* live */
+.livehero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px;border:1px solid var(--ln);border-radius:var(--r3);background:radial-gradient(60% 120% at 0% 0%,rgba(52,211,153,.12),transparent 60%),var(--s1)}
+.livehero b{font:500 52px/1 var(--mono);letter-spacing:-.04em}
+.livehero p{margin:0;color:var(--t2)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.lc{display:grid;gap:10px;padding:14px;border:1px solid var(--ln);border-radius:var(--r3);background:var(--s1);cursor:pointer;transition:border-color .15s,transform .15s;animation:up .4s var(--ease) both}
+.lc:hover{border-color:var(--ln3);transform:translateY(-2px)}
+.lc .h{display:flex;align-items:center;gap:10px}
+.lc .h b{font-weight:500;margin-inline-end:auto}
+.lc .now{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r2);background:var(--bg2);font-size:13px}
+.lc .meta{display:flex;flex-wrap:wrap;gap:6px}
+/* session list (mobile cards) */
+.scards{display:none}
+.sc2{display:grid;gap:8px;padding:14px 16px;border-top:1px solid var(--ln);cursor:pointer}
+.sc2:first-child{border-top:0}
+.sc2 .h{display:flex;align-items:center;gap:8px}
+.sc2 .h b{font-weight:500;margin-inline-end:auto}
+.sc2 .meta{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:900px){.stbl{display:none}.scards{display:block}}
+/* drawer wide + timeline */
+.drawer.wide{width:min(600px,100%)}
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--r2);overflow:hidden}
+.sumrow div{display:grid;gap:2px;padding:10px 12px;background:var(--s1)}
+.sumrow small{font-size:11.5px;color:var(--t3)}.sumrow b{font:500 17px var(--mono)}
+@media (max-width:560px){.sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sect{font-size:12.5px;font-weight:500;color:var(--t2);margin:4px 0 -4px;display:flex;align-items:center;gap:8px}
+.tl{display:grid;position:relative;padding-inline-start:22px}
+.tl::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--ln2)}
+.tli{position:relative;display:grid;gap:4px;padding:9px 0}
+.tli::before{content:"";position:absolute;inset-inline-start:-19px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--bg2);border:2px solid var(--ac)}
+.tli.ev::before{border-color:#25D366;width:8px;height:8px;inset-inline-start:-18px}
+.tli.ev.o::before{border-color:var(--wa)}
+.tli .r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tli .r1 b{font-weight:500}
+.tli .tm{font:400 11.5px var(--mono);color:var(--t3);margin-inline-start:auto;direction:ltr}
+.tli .sb{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--t3)}
+.tli .sb .meter{margin:0;width:90px}
+.hist2{display:grid}
+.hist2>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--ln);border-radius:var(--r2);margin-top:-1px;cursor:pointer;background:var(--s1)}
+.hist2>div:hover{background:var(--s2)}
+.hist2>div.cur{border-color:var(--ac);position:relative;z-index:1}
+.hist2 small{font-size:12px;color:var(--t3)}
+.mtab{overflow-x:auto;scrollbar-width:none}
+.kpis.k8 .kpi svg.sp{top:auto;bottom:12px;width:60px;height:22px;opacity:.75}
+.card.w4 .donut{grid-template-columns:116px minmax(0,1fr);gap:14px}.card.w4 .donut svg{width:116px;height:116px}
+.view{grid-template-columns:minmax(0,1fr)}.view>*{grid-column:1/-1!important}
+.bar .v{display:inline-flex;align-items:baseline;gap:6px;direction:ltr}.bar .v small{margin:0}
+.hist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+@media (max-width:900px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.chips button{flex:none}.filters select{flex:1 1 40%;max-width:none}.filters .search{flex:1 1 100%;max-width:none}}
+@media (max-width:900px){.mtab{display:flex;gap:2px}.mtab button{flex:0 0 auto;min-width:72px;padding:0 6px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></symbol>
+ <symbol id="i-live" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></g></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+ <symbol id="i-src" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></g></symbol>
+ <symbol id="i-page" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
  <symbol id="i-lead" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v12H8l-4 4zM8 9h8M8 12h5"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></symbol>
- <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></symbol>
  <symbol id="i-ref" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
@@ -226,6 +317,7 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
  <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-1.9c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.9 1.1 1.1-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5 10 9.9 5.2 16 5.2S27 10 27 15.9 22.1 26.4 16 26.4zm6-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.9 8.9 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></symbol>
  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5 9-10"/></symbol>
  <symbol id="i-logo" viewBox="0 0 160 160"><rect width="160" height="160" rx="36" fill="#0F172A"/><rect x="52" y="40" width="20" height="84" rx="4" fill="#fff"/><path d="M62 50H92a24 24 0 0 1 0 48H62" fill="none" stroke="#22D3EE" stroke-width="20"/><circle cx="134" cy="52" r="9" fill="#22D3EE"/></symbol>
 </svg>
 
@@ -244,12 +336,7 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
 <div id="appV" class="app" hidden>
  <aside class="side">
   <div class="brand"><svg><use href="#i-logo"/></svg><span>palent<i>web</i></span></div>
-  <nav class="nav" id="nav">
-   <button data-v="overview"><svg><use href="#i-home"/></svg><span data-t="vOverview"></span></button>
-   <button data-v="leads"><svg><use href="#i-lead"/></svg><span data-t="vLeads"></span><span class="badge" data-badge="leads" hidden></span></button>
-   <button data-v="bookings"><svg><use href="#i-cal"/></svg><span data-t="vBookings"></span><span class="badge" data-badge="bookings" hidden></span></button>
-   <button data-v="visitors"><svg><use href="#i-users"/></svg><span data-t="vVisitors"></span></button>
-  </nav>
+  <nav class="nav" id="nav"></nav>
   <div class="side-foot">
    <div class="row"><button class="btn btn-sm" data-act="lang">EN / عربي</button><button class="btn btn-sm ib" data-act="theme" aria-label="theme"><svg><use href="#i-sun"/></svg></button></div>
    <a class="btn btn-sm" href="/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span data-t="site"></span></a>
@@ -260,7 +347,7 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
  <div class="main">
   <header class="top">
    <h2 id="vTitle"></h2>
-   <span class="live" id="live"><i></i><span></span></span>
+   <button class="live" id="live" data-v="live" style="border:0;cursor:pointer"><i></i><span></span></button>
    <div class="seg" id="range"><span class="ind"></span><button data-d="1"></button><button data-d="7"></button><button data-d="30"></button><button data-d="90"></button></div>
    <span class="upd" id="upd"></span>
    <button class="btn ib" id="refresh" aria-label="refresh"><svg><use href="#i-ref"/></svg></button>
@@ -270,12 +357,7 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
   </header>
   <main id="view" class="view"></main>
  </div>
- <nav class="mtab" id="mtab">
-  <button data-v="overview"><svg><use href="#i-home"/></svg><span data-t="vOverview"></span></button>
-  <button data-v="leads"><svg><use href="#i-lead"/></svg><span data-t="vLeads"></span><span class="badge" data-badge="leads" hidden></span></button>
-  <button data-v="bookings"><svg><use href="#i-cal"/></svg><span data-t="vBookings"></span><span class="badge" data-badge="bookings" hidden></span></button>
-  <button data-v="visitors"><svg><use href="#i-users"/></svg><span data-t="vVisitors"></span></button>
- </nav>
+ <nav class="mtab" id="mtab"></nav>
 </div>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
@@ -288,63 +370,125 @@ const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelecto
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I={ar:{lH:'تسجيل الدخول',lP:'لوحة تحكم palentweb: الزوار والطلبات والمواعيد.',email:'البريد الإلكتروني',pass:'كلمة المرور',login:'دخول',site:'عرض الموقع',logout:'خروج',
  errInvalid:'البريد أو كلمة المرور غير صحيحة.',errLocked:'محاولات كثيرة. حاول بعد ١٥ دقيقة.',errCfg:'لم يتم إعداد الدخول بعد. أضف ADMIN_EMAIL و ADMIN_PASSWORD في Variables على Railway.',errNet:'تعذّر الاتصال بالخادم.',
- vOverview:'نظرة عامة',vLeads:'الطلبات',vBookings:'المواعيد',vVisitors:'الزوار',d1:'اليوم',d7:'٧ أيام',d30:'٣٠ يوماً',d90:'٩٠ يوماً',online:n=>`${n} متصل الآن`,upd:'آخر تحديث',
- kUnique:'زوار فريدون',kVisits:'زيارات',kViews:'مشاهدات الصفحات',kLeads:'طلبات',kBookings:'مواعيد',kConv:'نسبة التحويل',vsPrev:'مقارنة بالفترة السابقة',
- chVisits:'الزيارات يومياً',sVisits:'زيارات',sUnique:'زوار فريدون',sLeads:'طلبات',sBookings:'مواعيد',chSources:'من أين جاء الزوار',chCountries:'الدول',chDevices:'الأجهزة',chPages:'أكثر الصفحات زيارة',chHours:'ساعات الذروة',
- chLatestL:'أحدث الطلبات',chNextB:'المواعيد القادمة',seeAll:'عرض الكل',none:'لا توجد بيانات بعد في هذه الفترة.',noneL:'لا توجد طلبات بعد.',noneB:'لا توجد مواعيد بعد.',
- search:'ابحث بالاسم أو الرقم أو الرسالة…',all:'الكل',export:'تصدير CSV',
+ vOverview:'نظرة عامة',vLive:'مباشر الآن',vVisitors:'سجل الزوار',vSources:'مصادر الزيارات',vPages:'الصفحات والسلوك',vAudience:'الجمهور',vLeads:'الطلبات',vBookings:'المواعيد',
+ grpA:'التحليلات',grpB:'العملاء',d1:'اليوم',d7:'٧ أيام',d30:'٣٠ يوماً',d90:'٩٠ يوماً',online:n=>`${n} متصل الآن`,upd:'آخر تحديث',
+ kUsers:'زوار',kSessions:'زيارات',kViews:'مشاهدات صفحات',kPps:'صفحات/زيارة',kDur:'متوسط مدة الزيارة',kBounce:'نسبة الارتداد',kWa:'نقرات واتساب',kConv:'نسبة التحويل',kNew:'زوار جدد',kLeads:'طلبات',kBookings:'مواعيد',kClicks:'نقرات مهمة',
+ hBounce:'زاروا صفحة وحدة وطلعوا',hConv:'زيارات انتهت بطلب أو موعد',vsPrev:'مقارنة بالفترة السابقة',
+ chTraffic:'الزيارات يومياً',sSessions:'زيارات',sUsers:'زوار',sViews:'مشاهدات',sLeads:'طلبات',sBookings:'مواعيد',
+ chChannels:'قنوات الوصول',chSources:'المصادر والمنصات',chTopSrc:'أهم المصادر',chCountries:'الدول',chCities:'المدن',chDevices:'الأجهزة',chPages:'أكثر الصفحات زيارة',chLatestS:'آخر الزوار',chLiveMini:'متصلين الآن',
+ chLatestL:'أحدث الطلبات',chNextB:'المواعيد القادمة',seeAll:'عرض الكل',none:'لا توجد بيانات بعد في هذه الفترة.',noneL:'لا توجد طلبات بعد.',noneB:'لا توجد مواعيد بعد.',noneLive:'لا يوجد زوار على الموقع الآن.',noneS:'لا توجد زيارات تطابق الفلتر.',
+ chApps:'دخلوا من داخل تطبيق',chRefs:'مواقع أحالت زوار',chCamp:'الحملات (UTM)',chEntries:'صفحات الدخول',chExits:'صفحات الخروج',chJourneys:'أشهر المسارات داخل الموقع',chEvents:'النقرات والأحداث',chDurations:'مدة الزيارة',chDepth:'عدد الصفحات بالزيارة',
+ chHeat:'أوقات الذروة (يوم × ساعة)',chType:'جدد وعائدون',chOs:'أنظمة التشغيل',chBr:'المتصفحات',chScreens:'أحجام الشاشات',chLangs:'لغة الزائر',chLeadSrc:'مصدر الطلبات',
+ cSource:'المصدر',cSessions:'زيارات',cUsers:'زوار',cNewPct:'جدد',cPps:'صفحات/زيارة',cDur:'متوسط المدة',cBounce:'ارتداد',cWa:'واتساب',cConvs:'تحويلات',cConvR:'نسبة التحويل',
+ cPage:'الصفحة',cViews:'مشاهدات',cTime:'متوسط الوقت',cScroll:'نسبة التمرير',cEntries:'دخول',cExits:'خروج',cExitR:'نسبة الخروج',cEvent:'الحدث',cLabel:'التفاصيل',cCount:'العدد',cCountry:'الدولة',
+ cWhen:'الوقت',cVisitor:'الزائر',cLoc:'الموقع',cDevice:'الجهاز',cPagesN:'صفحات',cPath:'المسار',cActions:'تفاعل',
+ newV:'جديد',retV:'عائد',conv:'تحويل',bounceT:'ارتداد',liveT:'متصل',inApp:'من داخل تطبيق',
+ allCh:'كل القنوات',allSrc:'كل المصادر',allDev:'كل الأجهزة',allCountry:'كل الدول',allType:'جدد وعائدون',onlyNew:'جدد فقط',onlyRet:'عائدون فقط',onlyConv:'اللي عملوا طلب فقط',searchS:'ابحث: صفحة، مدينة، مصدر…',loadMore:'عرض المزيد',ofTotal:(a,b)=>`${a} من ${b}`,
+ ch:{social:'سوشال ميديا',search:'محركات البحث',direct:'دخول مباشر',paid:'إعلانات مدفوعة',messaging:'تطبيقات مراسلة',referral:'مواقع أخرى',ai:'ذكاء اصطناعي',email:'بريد إلكتروني'},
+ ev:{whatsapp:'نقر واتساب',call:'نقر اتصال',email:'نقر إيميل',social:'فتح حساب سوشال',outbound:'رابط خارجي',cta:'نقر زر',form:'إرسال نموذج',lang:'تغيير اللغة',click:'نقرة'},
+ pg:{home:'الرئيسية',services:'الخدمات',pricing:'الأسعار',work:'أعمالنا',about:'من نحن',contact:'تواصل معنا',legal:'الخصوصية والشروط'},
+ wd:['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'],
+ dSession:'تفاصيل الزيارة',dDur:'مدة الزيارة',dJourney:'رحلة الزائر بالموقع',dVisitor:'سجل هذا الزائر',dLinked:'طلبات ومواعيد هذا الزائر',dInfo:'معلومات الزيارة',firstSeen:'أول زيارة',visitsN:'عدد زياراته',totalTime:'وقته الكلي',
+ kSrc:'المصدر',kCh:'القناة',kApp:'تطبيق',kRef:'الرابط المحيل',kCamp:'الحملة',kLoc:'الدولة / المدينة',kDev:'الجهاز',kOsBr:'النظام / المتصفح',kScreen:'الشاشة',kLang:'اللغة',kTz:'المنطقة الزمنية',kStart:'بداية الزيارة',kVid:'رقم الزائر',kConn:'الشبكة',
+ spent:'قضى',scrolled:'تمرير',onSite:'على الموقع',nowOn:'هلق على',ago:'منذ',justNow:'الآن',export:'تصدير CSV',
+ search:'ابحث بالاسم أو الرقم أو الرسالة…',all:'الكل',
  st:{new:'جديد',contacted:'تم التواصل',won:'تم الاتفاق',lost:'لم يتم',confirmed:'مؤكد',done:'تم',cancelled:'ملغي'},
- cDate:'التاريخ',cName:'الاسم',cPhone:'الرقم',cCountry:'الدولة',cSvc:'الخدمات',cPkg:'الباقة',cMsg:'الرسالة',cSrc:'المصدر',cStatus:'الحالة',cField:'المجال',cEmail:'البريد',cNote:'ملاحظة داخلية',cTime:'الوقت',cTz:'توقيت العميل',cLang:'اللغة',cPage:'الصفحة',
- saveNote:'حفظ الملاحظة',saved:'تم الحفظ',del:'حذف',delQ:'حذف هذا السجل نهائياً؟',wa:'واتساب',call:'اتصال',copy:'نسخ الرقم',copied:'تم نسخ الرقم',
+ cDate:'التاريخ',cName:'الاسم',cPhone:'الرقم',cSvc:'الخدمات',cPkg:'الباقة',cMsg:'الرسالة',cSrc:'المصدر',cStatus:'الحالة',cField:'المجال',cEmail:'البريد',cNote:'ملاحظة داخلية',cTimeB:'الوقت',cTz:'توقيت العميل',cLang:'اللغة',cPg:'الصفحة',
+ saveNote:'حفظ الملاحظة',saved:'تم الحفظ',del:'حذف',delQ:'حذف هذا السجل نهائياً؟',wa:'واتساب',call:'اتصال',copy:'نسخ الرقم',copied:'تم نسخ الرقم',openVisit:'عرض رحلته بالموقع',
  upcoming:'القادمة',past:'السابقة',today:'اليوم',tomorrow:'غداً',newLead:'طلب جديد من',newBook:'موعد جديد مع',
- chOs:'أنظمة التشغيل',chBr:'المتصفحات',chLangs:'لغة الزائر',chCamp:'الحملات (utm_campaign)',chLeadSrc:'مصدر الطلبات',newV:'زوار جدد',ppv:'صفحات لكل زيارة',
- waMsg:n=>`مرحباً ${n}، معك فريق palentweb بخصوص طلبك.`,support:'مع الدعم الشهري'},
+ waMsg:n=>`مرحباً ${n}، معك فريق palentweb بخصوص طلبك.`,support:'مع الدعم الشهري',
+ u:{s:'ث',m:'د',h:'س'}},
  en:{lH:'Log in',lP:'palentweb dashboard: visitors, requests and bookings.',email:'Email',pass:'Password',login:'Log in',site:'View site',logout:'Log out',
  errInvalid:'Incorrect email or password.',errLocked:'Too many attempts. Try again in 15 minutes.',errCfg:'Login is not set up yet. Add ADMIN_EMAIL and ADMIN_PASSWORD in Railway Variables.',errNet:'Could not reach the server.',
- vOverview:'Overview',vLeads:'Requests',vBookings:'Bookings',vVisitors:'Visitors',d1:'Today',d7:'7 days',d30:'30 days',d90:'90 days',online:n=>`${n} online now`,upd:'Updated',
- kUnique:'Unique visitors',kVisits:'Visits',kViews:'Page views',kLeads:'Requests',kBookings:'Bookings',kConv:'Conversion',vsPrev:'vs previous period',
- chVisits:'Visits per day',sVisits:'Visits',sUnique:'Unique',sLeads:'Requests',sBookings:'Bookings',chSources:'Where visitors came from',chCountries:'Countries',chDevices:'Devices',chPages:'Top pages',chHours:'Busiest hours',
- chLatestL:'Latest requests',chNextB:'Upcoming bookings',seeAll:'See all',none:'No data in this period yet.',noneL:'No requests yet.',noneB:'No bookings yet.',
- search:'Search name, phone or message…',all:'All',export:'Export CSV',
+ vOverview:'Overview',vLive:'Live now',vVisitors:'Visitor log',vSources:'Traffic sources',vPages:'Pages & behavior',vAudience:'Audience',vLeads:'Requests',vBookings:'Bookings',
+ grpA:'Analytics',grpB:'Customers',d1:'Today',d7:'7 days',d30:'30 days',d90:'90 days',online:n=>`${n} online now`,upd:'Updated',
+ kUsers:'Visitors',kSessions:'Visits',kViews:'Page views',kPps:'Pages/visit',kDur:'Avg. visit time',kBounce:'Bounce rate',kWa:'WhatsApp clicks',kConv:'Conversion',kNew:'New visitors',kLeads:'Requests',kBookings:'Bookings',kClicks:'Key clicks',
+ hBounce:'Saw one page and left',hConv:'Visits that ended in a request or booking',vsPrev:'vs previous period',
+ chTraffic:'Traffic per day',sSessions:'Visits',sUsers:'Visitors',sViews:'Page views',sLeads:'Requests',sBookings:'Bookings',
+ chChannels:'Channels',chSources:'Sources & platforms',chTopSrc:'Top sources',chCountries:'Countries',chCities:'Cities',chDevices:'Devices',chPages:'Top pages',chLatestS:'Latest visitors',chLiveMini:'Online now',
+ chLatestL:'Latest requests',chNextB:'Upcoming bookings',seeAll:'See all',none:'No data in this period yet.',noneL:'No requests yet.',noneB:'No bookings yet.',noneLive:'Nobody is on the site right now.',noneS:'No visits match these filters.',
+ chApps:'Opened inside an app',chRefs:'Referring websites',chCamp:'Campaigns (UTM)',chEntries:'Entry pages',chExits:'Exit pages',chJourneys:'Most common paths',chEvents:'Clicks & events',chDurations:'Visit length',chDepth:'Pages per visit',
+ chHeat:'Busiest times (day × hour)',chType:'New vs returning',chOs:'Operating systems',chBr:'Browsers',chScreens:'Screen sizes',chLangs:'Visitor language',chLeadSrc:'Where requests came from',
+ cSource:'Source',cSessions:'Visits',cUsers:'Visitors',cNewPct:'New',cPps:'Pages/visit',cDur:'Avg. time',cBounce:'Bounce',cWa:'WhatsApp',cConvs:'Conversions',cConvR:'Conv. rate',
+ cPage:'Page',cViews:'Views',cTime:'Avg. time',cScroll:'Scroll',cEntries:'Entries',cExits:'Exits',cExitR:'Exit rate',cEvent:'Event',cLabel:'Detail',cCount:'Count',cCountry:'Country',
+ cWhen:'Time',cVisitor:'Visitor',cLoc:'Location',cDevice:'Device',cPagesN:'Pages',cPath:'Path',cActions:'Actions',
+ newV:'New',retV:'Returning',conv:'Converted',bounceT:'Bounced',liveT:'Online',inApp:'In-app',
+ allCh:'All channels',allSrc:'All sources',allDev:'All devices',allCountry:'All countries',allType:'New & returning',onlyNew:'New only',onlyRet:'Returning only',onlyConv:'Converted only',searchS:'Search: page, city, source…',loadMore:'Load more',ofTotal:(a,b)=>`${a} of ${b}`,
+ ch:{social:'Social media',search:'Search engines',direct:'Direct',paid:'Paid ads',messaging:'Messaging apps',referral:'Other websites',ai:'AI assistants',email:'Email'},
+ ev:{whatsapp:'WhatsApp click',call:'Call click',email:'Email click',social:'Opened a social profile',outbound:'Outbound link',cta:'Button click',form:'Form submitted',lang:'Changed language',click:'Click'},
+ pg:{home:'Home',services:'Services',pricing:'Pricing',work:'Work',about:'About',contact:'Contact',legal:'Privacy & terms'},
+ wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+ dSession:'Visit details',dDur:'Visit length',dJourney:'Journey through the site',dVisitor:'This visitor\'s history',dLinked:'This visitor\'s requests & bookings',dInfo:'Visit info',firstSeen:'First seen',visitsN:'Visits',totalTime:'Total time',
+ kSrc:'Source',kCh:'Channel',kApp:'App',kRef:'Referrer',kCamp:'Campaign',kLoc:'Country / city',kDev:'Device',kOsBr:'OS / browser',kScreen:'Screen',kLang:'Language',kTz:'Time zone',kStart:'Started',kVid:'Visitor ID',kConn:'Network',
+ spent:'spent',scrolled:'scrolled',onSite:'on site',nowOn:'Now on',ago:'ago',justNow:'just now',export:'Export CSV',
+ search:'Search name, phone or message…',all:'All',
  st:{new:'New',contacted:'Contacted',won:'Won',lost:'Lost',confirmed:'Confirmed',done:'Done',cancelled:'Cancelled'},
- cDate:'Date',cName:'Name',cPhone:'Phone',cCountry:'Country',cSvc:'Services',cPkg:'Package',cMsg:'Message',cSrc:'Source',cStatus:'Status',cField:'Industry',cEmail:'Email',cNote:'Internal note',cTime:'Time',cTz:'Client time zone',cLang:'Language',cPage:'Page',
- saveNote:'Save note',saved:'Saved',del:'Delete',delQ:'Delete this record permanently?',wa:'WhatsApp',call:'Call',copy:'Copy number',copied:'Number copied',
+ cDate:'Date',cName:'Name',cPhone:'Phone',cSvc:'Services',cPkg:'Package',cMsg:'Message',cSrc:'Source',cStatus:'Status',cField:'Industry',cEmail:'Email',cNote:'Internal note',cTimeB:'Time',cTz:'Client time zone',cLang:'Language',cPg:'Page',
+ saveNote:'Save note',saved:'Saved',del:'Delete',delQ:'Delete this record permanently?',wa:'WhatsApp',call:'Call',copy:'Copy number',copied:'Number copied',openVisit:'See their journey',
  upcoming:'Upcoming',past:'Past',today:'Today',tomorrow:'Tomorrow',newLead:'New request from',newBook:'New booking with',
- chOs:'Operating systems',chBr:'Browsers',chLangs:'Visitor language',chCamp:'Campaigns (utm_campaign)',chLeadSrc:'Where requests came from',newV:'New visitors',ppv:'Pages per visit',
- waMsg:n=>`Hi ${n}, this is the palentweb team about your request.`,support:'with monthly support'}};
+ waMsg:n=>`Hi ${n}, this is the palentweb team about your request.`,support:'with monthly support',
+ u:{s:'s',m:'m',h:'h'}}};
 let lang=document.documentElement.lang==='en'?'en':'ar';const t=k=>I[lang][k];
-const S={view:'overview',days:7,stats:null,leads:[],bookings:[],lf:'all',lq:'',bf:'upcoming',bday:null,known:null,timer:null};
-try{const v=localStorage.getItem('pwa-view');if(v)S.view=v;const d=+localStorage.getItem('pwa-days');if(d)S.days=d}catch(e){}
-const SRC_COL={Google:'#4285F4',Instagram:'#E1306C',Facebook:'#1877F2',TikTok:'#25F4EE',WhatsApp:'#25D366',Direct:'#71717A',Snapchat:'#FACC15','X (Twitter)':'#A1A1AA',LinkedIn:'#0A66C2',YouTube:'#FF0033',Bing:'#008373',Telegram:'#2AABEE','AI assistants':'#A78BFA'};
-const colOf=k=>SRC_COL[k]||'#22D3EE';
+const VIEWS=[['overview','i-home','A'],['live','i-live','A'],['visitors','i-list','A'],['sources','i-src','A'],['pages','i-page','A'],['audience','i-globe','A'],['leads','i-lead','B'],['bookings','i-cal','B']];
+const RANGED=new Set(['overview','visitors','sources','pages','audience']);
+const S={view:'overview',days:7,stats:null,leads:[],bookings:[],lf:'all',lq:'',bf:'upcoming',bday:null,known:null,timer:null,live:null,
+ sess:{items:[],total:0,f:{ch:'',src:'',dev:'',country:'',type:'',conv:false,q:''},loading:false}};
+try{const v=localStorage.getItem('pwa-view');if(v&&VIEWS.some(x=>x[0]===v))S.view=v;const d=+localStorage.getItem('pwa-days');if(d)S.days=d}catch(e){}
+const SRC_COL={Google:'#4285F4',Instagram:'#E1306C',Facebook:'#1877F2',Messenger:'#0084FF',TikTok:'#00C2BA',WhatsApp:'#25D366',Direct:'#71717A',Snapchat:'#EAB308','X (Twitter)':'#52525B',LinkedIn:'#0A66C2',YouTube:'#FF0033',Bing:'#008373',Telegram:'#2AABEE','AI assistants':'#A78BFA',Threads:'#3F3F46',Pinterest:'#E60023',Yahoo:'#6001D2',DuckDuckGo:'#DE5833'};
+const CH_COL={social:'#E1306C',search:'#4285F4',direct:'#71717A',paid:'#F59E0B',messaging:'#25D366',referral:'#22D3EE',ai:'#A78BFA',email:'#F472B6'};
+const PAL=['#22D3EE','#A78BFA','#F59E0B','#34D399','#F472B6','#60A5FA','#FB923C','#4ADE80'];
+const colOf=k=>SRC_COL[k]||PAL[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];
 const nf=n=>Number(n||0).toLocaleString('en-US');
 const fmtD=(ms,o)=>new Intl.DateTimeFormat(lang==='ar'?'ar':'en',o||{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(ms);
+const fmtT=ms=>new Intl.DateTimeFormat(lang==='ar'?'ar':'en',{hour:'2-digit',minute:'2-digit'}).format(ms);
+function fmtDur(ms){const u=t('u');let s=Math.round((ms||0)/1000);if(s<60)return s+u.s;let m=Math.floor(s/60);s%=60;if(m<60)return m+u.m+(s?' '+s+u.s:'');const h=Math.floor(m/60);m%=60;return h+u.h+(m?' '+m+u.m:'')}
+function ago(ms){const d=Date.now()-ms;if(d<45e3)return t('justNow');const s=fmtDur(d).split(' ')[0];return lang==='ar'?t('ago')+' '+s:s+' '+t('ago')}
+const pName=p=>{const k=String(p||'').replace(/^#\//,'').split(/[/?]/)[0]||'home';return (t('pg')[k])||('/'+k)};
+const chName=k=>t('ch')[k]||k,evName=k=>t('ev')[k]||k;
+const shortId=v=>'#'+String(v||'').slice(-6).toUpperCase();
+const sico=k=>`<span class="sico" style="background:${colOf(k)}">${esc(String(k||'?').replace(/[^\p{L}\p{N}]/gu,'').slice(0,1)||'·')}</span>`;
 async function api(p,opt={}){const r=await fetch(p,Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json','x-pw':'1'}},opt));if(r.status===401){showLogin();throw new Error('auth')}return r}
 function toast(m){const e=$('#toast');e.querySelector('span').textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function navHTML(mobile){let h='',g='';VIEWS.forEach(([v,ic,gr])=>{if(!mobile&&gr!==g){g=gr;h+=`<div class="sub2" style="padding:12px 10px 4px">${esc(t('grp'+gr))}</div>`}
+  const b=v==='leads'||v==='bookings'?`<span class="badge" data-badge="${v}" hidden></span>`:v==='live'?`<span class="badge" data-badge="live" hidden style="background:var(--ok)"></span>`:'';
+  h+=`<button data-v="${v}" class="${S.view===v?'on':''}"><svg><use href="#${ic}"/></svg><span>${esc(t('v'+v[0].toUpperCase()+v.slice(1)))}</span>${b}</button>`});return h}
 function i18n(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
+ $('#nav').innerHTML=navHTML(false);$('#mtab').innerHTML=navHTML(true);
  $$('#range button').forEach(b=>b.textContent=t('d'+b.dataset.d));$$('.mobile-only[data-act="lang"]').forEach(b=>b.textContent=lang==='ar'?'EN':'ع');$('#lEmail').placeholder='you@example.com'}
 /* ---------- auth ---------- */
 function showLogin(){$('#appV').hidden=true;$('#loginV').hidden=false;clearInterval(S.timer);i18n();setTimeout(()=>$('#lEmail').focus(),50)}
-async function showApp(){$('#loginV').hidden=true;$('#appV').hidden=false;i18n();go(S.view,true);await load();clearInterval(S.timer);S.timer=setInterval(load,30000)}
+async function showApp(){$('#loginV').hidden=true;$('#appV').hidden=false;i18n();go(S.view,true);await load();clearInterval(S.timer);S.timer=setInterval(tick,10000)}
+let tickN=0;function tick(){tickN++;if(S.view==='live')loadLive();if(tickN%3===0)load(true)}
 $('#lForm').addEventListener('submit',async e=>{e.preventDefault();const er=$('#lErr'),b=$('#lGo');er.hidden=true;b.disabled=true;
  try{const r=await fetch('/api/admin/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#lEmail').value,password:$('#lPass').value})});
   if(r.ok){$('#lPass').value='';showApp();return}const j=await r.json().catch(()=>({}));er.textContent=j.error==='locked'?t('errLocked'):j.error==='not_configured'?t('errCfg'):t('errInvalid');er.hidden=false}
  catch(err){er.textContent=t('errNet');er.hidden=false}finally{b.disabled=false}});
 /* ---------- data ---------- */
-async function load(){const btn=$('#refresh');btn.classList.add('spin');
+async function load(quiet){const btn=$('#refresh');btn.classList.add('spin');
  try{const [s,l,b]=await Promise.all([api('/api/admin/stats?days='+S.days).then(r=>r.json()),api('/api/admin/leads').then(r=>r.json()),api('/api/admin/bookings').then(r=>r.json())]);
   const prev=S.known;S.stats=s;S.leads=l.items||[];S.bookings=b.items||[];
   const ids=new Set([...S.leads,...S.bookings].map(x=>x.id));
   if(prev){S.leads.filter(x=>!prev.has(x.id)).forEach(x=>toast(t('newLead')+' '+x.name));S.bookings.filter(x=>!prev.has(x.id)).forEach(x=>toast(t('newBook')+' '+x.name))}
-  S.known=ids;badges();render();$('#upd').textContent=t('upd')+' '+fmtD(Date.now(),{hour:'2-digit',minute:'2-digit'});
+  S.known=ids;badges();
+  if(S.view==='visitors')await loadSessions(false,true);await loadLive(true);
+  if(!quiet||!$('#drawer').classList.contains('on'))render();
+  $('#upd').textContent=t('upd')+' '+fmtT(Date.now());
   try{const me=await api('/api/admin/me').then(r=>r.json());$('#who').textContent=me.email||''}catch(e){}
  }catch(e){}finally{btn.classList.remove('spin')}}
+async function loadSessions(append,silent){const f=S.sess.f,q=new URLSearchParams({days:S.days,limit:50,offset:append?S.sess.items.length:0});
+ Object.entries(f).forEach(([k,v])=>{if(v)q.set(k,v===true?'1':v)});S.sess.loading=true;
+ try{const j=await api('/api/admin/sessions?'+q).then(r=>r.json());S.sess.total=j.total;S.sess.items=append?S.sess.items.concat(j.items):j.items}catch(e){}
+ S.sess.loading=false;if(!silent)render()}
+async function loadLive(silent){try{S.live=await api('/api/admin/live').then(r=>r.json())}catch(e){}if(!silent&&S.view==='live'&&!$('#drawer').classList.contains('on'))render();liveBadge()}
+function liveBadge(){const n=S.live?S.live.items.length:(S.stats?S.stats.active:0);$$('[data-badge="live"]').forEach(e=>{e.hidden=!n;e.textContent=n});$('#live span').textContent=t('online')(nf(n))}
 function badges(){const nl=S.leads.filter(x=>x.status==='new').length,nb=S.bookings.filter(x=>x.status==='new').length;
- $$('[data-badge="leads"]').forEach(e=>{e.hidden=!nl;e.textContent=nl});$$('[data-badge="bookings"]').forEach(e=>{e.hidden=!nb;e.textContent=nb});
+ $$('[data-badge="leads"]').forEach(e=>{e.hidden=!nl;e.textContent=nl});$$('[data-badge="bookings"]').forEach(e=>{e.hidden=!nb;e.textContent=nb});liveBadge();
  document.title=(nl+nb?`(${nl+nb}) `:'')+'palentweb · '+(lang==='ar'?'لوحة التحكم':'Dashboard')}
 /* ---------- nav ---------- */
 function go(v,silent){S.view=v;try{localStorage.setItem('pwa-view',v)}catch(e){}$$('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
- $('#vTitle').textContent=t('v'+v[0].toUpperCase()+v.slice(1));$('#range').style.display=(v==='overview'||v==='visitors')?'':'none';if(!silent)render();scrollTo(0,0)}
+ $('#vTitle').textContent=t('v'+v[0].toUpperCase()+v.slice(1));$('#range').style.display=RANGED.has(v)?'':'none';
+ if(v==='visitors')loadSessions();if(v==='live')loadLive();if(!silent)render();scrollTo(0,0);
+ const mb=$('#mtab .on');if(mb)mb.scrollIntoView({inline:'center',block:'nearest'})}
 function segInd(){const g=$('#range'),b=g.querySelector('[aria-pressed="true"]'),i=g.querySelector('.ind');if(b){i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px'}}
 document.addEventListener('click',async e=>{
  const nv=e.target.closest('[data-v]');if(nv){go(nv.dataset.v);return}
@@ -352,9 +496,13 @@ document.addEventListener('click',async e=>{
  const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act;
   if(k==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('pwa-lang',lang)}catch(err){}i18n();go(S.view,true);render();badges();requestAnimationFrame(segInd);return}
   if(k==='theme'){document.documentElement.classList.toggle('light');try{localStorage.setItem('pwa-theme',document.documentElement.classList.contains('light')?'light':'dark')}catch(err){}render();return}
-  if(k==='logout'){await fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'});showLogin();return}}
+  if(k==='logout'){await fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'});showLogin();return}
+  if(k==='more'){loadSessions(true);return}}
  if(e.target.closest('#refresh')){load();return}
  const sa=e.target.closest('[data-see]');if(sa){go(sa.dataset.see);return}
+ const ss=e.target.closest('[data-sess]');if(ss&&!e.target.closest('a')){openSession(ss.dataset.sess);return}
+ const fc=e.target.closest('[data-fch]');if(fc){S.sess.f.ch=fc.dataset.fch;loadSessions();return}
+ const fs=e.target.closest('[data-fsrc]');if(fs){S.sess.f=Object.assign({ch:'',src:'',dev:'',country:'',type:'',conv:false,q:''},{src:fs.dataset.fsrc});go('visitors');return}
  const op=e.target.closest('[data-open]');if(op&&!e.target.closest('a,button:not([data-open]),select')){openItem(op.dataset.kind,op.dataset.open);return}
  const lf=e.target.closest('[data-lf]');if(lf){S.lf=lf.dataset.lf;render();return}
  const bf=e.target.closest('[data-bf]');if(bf){S.bf=bf.dataset.bf;S.bday=null;render();return}
@@ -363,65 +511,160 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('[data-close]')||e.target===$('#scrim')){closeDrawer();return}
  const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);toast(t('copied'))}catch(err){}return}
 });
+document.addEventListener('change',e=>{const s=e.target.closest('[data-f]');if(!s)return;const k=s.dataset.f;S.sess.f[k]=s.type==='checkbox'?s.checked:s.value;loadSessions()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
-addEventListener('resize',segInd);
+addEventListener('resize',()=>{segInd();const ch=$('#chart');if(ch&&S.stats)areaChart(ch,S.stats.series)});
 /* ---------- helpers ---------- */
-function delta(cur,prev){if(!prev&&!cur)return '<span class="d eq">—</span>';if(!prev)return `<span class="d up">▲ ${lang==='ar'?'جديد':'new'}</span>`;const p=Math.round((cur-prev)/prev*100);
- return `<span class="d ${p>0?'up':p<0?'dn':'eq'}" title="${esc(t('vsPrev'))}">${p>0?'▲':p<0?'▼':'•'} ${Math.abs(p)}%</span>`}
-function spark(vals,col){if(!vals.length)return '';const w=64,h=26,mx=Math.max(1,...vals),st=vals.length>1?w/(vals.length-1):0;
+function delta(cur,prev,inverse){if(prev==null)return '';if(!prev&&!cur)return '<span class="d eq">—</span>';if(!prev)return `<span class="d up">▲ ${lang==='ar'?'جديد':'new'}</span>`;const p=Math.round((cur-prev)/prev*100);
+ const good=inverse?p<0:p>0,bad=inverse?p>0:p<0;return `<span class="d ${good?'up':bad?'dn':'eq'}" title="${esc(t('vsPrev'))}">${p>0?'▲':p<0?'▼':'•'} ${Math.abs(p)}%</span>`}
+function spark(vals,col){if(!vals||!vals.length)return '';const w=64,h=26,mx=Math.max(1,...vals),st=vals.length>1?w/(vals.length-1):0;
  const pts=vals.map((v,i)=>[i*st,h-2-(v/mx)*(h-4)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
  return `<svg class="sp" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="direction:ltr"><path d="${d} L${w} ${h} L0 ${h}Z" fill="${col}" opacity=".12"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
-function bars(list,opts={}){if(!list||!list.length)return `<div class="empty">${esc(t('none'))}</div>`;const tot=list.reduce((a,b)=>a+b.v,0)||1,mx=list[0].v||1;
- return `<div class="bars">${list.map(x=>`<div class="bar"><span class="n">${opts.icon?`<em style="background:${colOf(x.k)}">${esc(String(x.k).slice(0,1))}</em>`:''}<span>${esc(opts.map?opts.map(x.k):x.k)}</span></span><span class="v">${nf(x.v)}<small>${Math.round(x.v/tot*100)}%</small></span><span class="tr"><i data-w="${(x.v/mx*100).toFixed(1)}"></i></span></div>`).join('')}</div>`}
-function growBars(){requestAnimationFrame(()=>$$('.tr i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'))}
+function bars(list,opts={}){if(!list||!list.length)return `<div class="empty">${esc(t('none'))}</div>`;const tot=opts.total||list.reduce((a,b)=>a+b.v,0)||1,mx=list[0].v||1;
+ return `<div class="bars">${list.map(x=>`<div class="bar" ${opts.filter?`data-fsrc="${esc(x.k)}" style="cursor:pointer"`:''}><span class="n">${opts.icon?sico(x.k):''}<span>${esc(opts.map?opts.map(x.k):x.k)}</span></span><span class="v">${nf(x.v)}<small>${Math.round(x.v/tot*100)}%</small></span><span class="tr"><i data-w="${(x.v/mx*100).toFixed(1)}"></i></span></div>`).join('')}</div>`}
+function growBars(){requestAnimationFrame(()=>{$$('.tr i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');$$('.hist i[data-h]').forEach(i=>i.style.height=(i.dataset.h*1.05)+'px')})}
+function donut(list,colFn,nameFn){if(!list||!list.length)return `<div class="empty">${esc(t('none'))}</div>`;const tot=list.reduce((a,b)=>a+b.v,0)||1,R=60,C=2*Math.PI*R;let off=0;
+ const segs=list.map(x=>{const len=x.v/tot*C,s=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${colFn(x.k)}" stroke-width="18" stroke-dasharray="${Math.max(0,len-2).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 75 75)"/>`;off+=len;return s}).join('');
+ return `<div class="donut"><svg viewBox="0 0 150 150"><circle r="${R}" cx="75" cy="75" fill="none" stroke="var(--s3)" stroke-width="18"/>${segs}<text x="75" y="72" text-anchor="middle" font-size="24" font-family="ui-monospace,monospace" fill="currentColor">${nf(tot)}</text><text x="75" y="92" text-anchor="middle" font-size="11" fill="var(--t3)">${esc(t('sSessions'))}</text></svg>
+ <div class="bars">${list.map(x=>`<div class="bar"><span class="n"><em style="background:${colFn(x.k)}"></em><span>${esc(nameFn(x.k))}</span></span><span class="v">${nf(x.v)}<small>${Math.round(x.v/tot*100)}%</small></span></div>`).join('')}</div></div>`}
+function hist(list,order){const m=new Map(list.map(x=>[x.k,x.v])),vals=order.map(k=>m.get(k)||0),mx=Math.max(1,...vals),tot=vals.reduce((a,b)=>a+b,0)||1;
+ return `<div class="hist" style="direction:ltr">${order.map((k,i)=>`<div><b>${Math.round(vals[i]/tot*100)}%</b><i data-h="${(vals[i]/mx*100).toFixed(1)}" style="height:0"></i><span>${esc(k)}</span></div>`).join('')}</div>`}
+const card=(w,title,body,extra='')=>`<div class="card ${w}"><div class="ch"><h3>${esc(title)}</h3>${extra}</div><div class="cb">${body}</div></div>`;
 const statusPill=s=>`<span class="pill st-${esc(s)}">${esc(t('st')[s]||s)}</span>`;
 const waLink=(p,n)=>`https://wa.me/${String(p).replace(/\D/g,'')}?text=${encodeURIComponent(t('waMsg')(n))}`;
 const dayLabel=iso=>{const d=new Date(iso+'T00:00:00'),td=new Date();td.setHours(0,0,0,0);const diff=Math.round((d-td)/864e5);
  return diff===0?t('today'):diff===1?t('tomorrow'):new Intl.DateTimeFormat(lang==='ar'?'ar':'en',{weekday:'long',day:'numeric',month:'long'}).format(d)};
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const meter=p=>`<span class="meter"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></span>`;
+const devName=d=>lang==='ar'?({Mobile:'جوال',Desktop:'كمبيوتر',Tablet:'تابلت'}[d]||d||'—'):(d||'—');
+const typeChip=s=>s.newv?`<span class="chip2 ac">${esc(t('newV'))}</span>`:`<span class="chip2 vio">${esc(t('retV'))}</span>`;
+function actChips(s){let h='';if(s.live)h+=`<span class="chip2 ok"><span class="dot"></span>${esc(t('liveT'))}</span>`;if(s.conv)h+=`<span class="chip2 ok"><svg><use href="#i-check"/></svg>${esc(t('conv'))}</span>`;
+ if(s.wa)h+=`<span class="chip2 wa"><svg><use href="#i-wa"/></svg>${s.wa}</span>`;if(s.clicks-s.wa>0)h+=`<span class="chip2">${s.clicks-s.wa} ${lang==='ar'?'نقرة':'clicks'}</span>`;if(s.bounce)h+=`<span class="chip2 warn">${esc(t('bounceT'))}</span>`;return h}
+const srcCell=s=>`<span class="src">${sico(s.src)}<span class="cell2"><b style="font-weight:500">${esc(s.src)}</b><span class="sub2">${esc(s.app&&s.app!==s.src?t('inApp')+' '+s.app:s.app?t('inApp'):s.ref||chName(s.ch))}</span></span></span>`;
+const locCell=s=>`<span class="cell2"><span>${esc(s.country||'—')}</span><span class="sub2">${esc(s.city||'')}</span></span>`;
+const devCell=s=>`<span class="cell2"><span>${esc(devName(s.device))}</span><span class="sub2">${esc([s.os,s.br].filter(Boolean).join(' · '))}</span></span>`;
+const pathCell=s=>`<span class="path"><b>${esc(pName(s.entry))}</b>${s.n>1?`<span>${lang==='ar'?'←':'→'}</span><span>${esc(pName(s.exit))}</span>`:''}</span>`;
 /* ---------- chart ---------- */
-function areaChart(el,series){const keys=[['visits','#22D3EE',t('sVisits')],['unique','#A78BFA',t('sUnique')]];
+function areaChart(el,series){const keys=[['sessions','#22D3EE',t('sSessions')],['users','#A78BFA',t('sUsers')]];
  const W=el.clientWidth||600,H=el.clientHeight||260,pl=38,pr=10,pt=12,pb=26,iw=W-pl-pr,ih=H-pt-pb,n=series.length;
- const mx=Math.max(4,...series.map(s=>s.visits));const nice=Math.ceil(mx/4)*4;const x=i=>pl+(n>1?i*iw/(n-1):iw/2),y=v=>pt+ih-(v/nice)*ih;
+ const mx=Math.max(4,...series.map(s=>s.sessions));const nice=Math.ceil(mx/4)*4;const x=i=>pl+(n>1?i*iw/(n-1):iw/2),y=v=>pt+ih-(v/nice)*ih;
  const light=document.documentElement.classList.contains('light'),gl=light?'rgba(10,10,20,.07)':'rgba(255,255,255,.06)',tc=light?'#8A8A9A':'#6B6B7B';
  let s=`<svg viewBox="0 0 ${W} ${H}" style="direction:ltr"><defs>${keys.map(([k,c])=>`<linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
  for(let i=0;i<=4;i++){const v=nice*i/4,yy=y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="${gl}"/><text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="${tc}" font-family="ui-monospace,monospace">${v}</text>`}
- const step=Math.max(1,Math.ceil(n/8));series.forEach((p,i)=>{if(i%step===0||i===n-1){const d=new Date(p.d+'T12:00:00');s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="${tc}" font-family="ui-monospace,monospace">${d.getDate()}/${d.getMonth()+1}</text>`}});
+ const step=Math.max(1,Math.ceil(n/8));series.forEach((p,i)=>{if(i%step===0||(i===n-1&&(n-1)%step>step/2)){const d=new Date(p.d+'T12:00:00');s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="${tc}" font-family="ui-monospace,monospace">${d.getDate()}/${d.getMonth()+1}</text>`}});
  keys.slice().reverse().forEach(([k,c])=>{const pts=series.map((p,i)=>[x(i),y(p[k])]);let d='';pts.forEach((p,i)=>{if(!i){d='M'+p[0]+' '+p[1];return}const q=pts[i-1],cx=(q[0]+p[0])/2;d+=` C${cx} ${q[1]} ${cx} ${p[1]} ${p[0]} ${p[1]}`});
-  s+=`<path d="${d} L${x(n-1)} ${pt+ih} L${x(0)} ${pt+ih}Z" fill="url(#g-${k})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" class="ln" style="stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 1.2s var(--ease) forwards"/>`});
+  if(n===1)d+=` L${x(0)+1} ${pts[0][1]}`;
+  s+=`<path d="${d} L${x(n-1)} ${pt+ih} L${x(0)} ${pt+ih}Z" fill="url(#g-${k})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" style="stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 1.2s var(--ease) forwards"/>`});
  s+=`<line id="hx" y1="${pt}" y2="${pt+ih}" stroke="${tc}" stroke-dasharray="3 3" opacity="0"/>${keys.map(([k,c])=>`<circle id="hd-${k}" r="4" fill="${c}" stroke="${light?'#fff':'#08080B'}" stroke-width="2" opacity="0"/>`).join('')}</svg><div class="tip" hidden></div>`;
  el.innerHTML=s;const tip=el.querySelector('.tip'),hx=el.querySelector('#hx');
  el.onpointermove=e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);let i=Math.round((px-pl)/(n>1?iw/(n-1):1));i=Math.max(0,Math.min(n-1,i));const p=series[i];
   hx.setAttribute('x1',x(i));hx.setAttribute('x2',x(i));hx.setAttribute('opacity','1');keys.forEach(([k])=>{const c=el.querySelector('#hd-'+k);c.setAttribute('cx',x(i));c.setAttribute('cy',y(p[k]));c.setAttribute('opacity','1')});
-  tip.hidden=false;tip.innerHTML=`<b>${esc(new Intl.DateTimeFormat(lang==='ar'?'ar':'en',{weekday:'short',day:'numeric',month:'short'}).format(new Date(p.d+'T12:00:00')))}</b>`+keys.map(([k,c,l])=>`<span><span><i style="background:${c}"></i> ${esc(l)}</span><b class="mono">${nf(p[k])}</b></span>`).join('')+`<span><span>${esc(t('sLeads'))}</span><b class="mono">${nf(p.leads)}</b></span><span><span>${esc(t('sBookings'))}</span><b class="mono">${nf(p.bookings)}</b></span>`;
-  tip.style.left=(x(i)/W*r.width)+'px';tip.style.top=(y(p.visits)/H*r.height-12)+'px'};
+  tip.hidden=false;tip.innerHTML=`<b>${esc(new Intl.DateTimeFormat(lang==='ar'?'ar':'en',{weekday:'short',day:'numeric',month:'short'}).format(new Date(p.d+'T12:00:00')))}</b>`+keys.map(([k,c,l])=>`<span><span><i style="background:${c}"></i> ${esc(l)}</span><b class="mono">${nf(p[k])}</b></span>`).join('')+`<span><span>${esc(t('sViews'))}</span><b class="mono">${nf(p.pageviews)}</b></span><span><span>${esc(t('sLeads'))}</span><b class="mono">${nf(p.leads)}</b></span><span><span>${esc(t('sBookings'))}</span><b class="mono">${nf(p.bookings)}</b></span>`;
+  tip.style.left=Math.min(r.width-90,Math.max(90,x(i)/W*r.width))+'px';tip.style.top=(y(p.sessions)/H*r.height-12)+'px'};
  el.onpointerleave=()=>{tip.hidden=true;hx.setAttribute('opacity','0');keys.forEach(([k])=>el.querySelector('#hd-'+k).setAttribute('opacity','0'))}}
 document.head.insertAdjacentHTML('beforeend','<style>@keyframes draw{to{stroke-dashoffset:0}}</style>');
 /* ---------- views ---------- */
 function render(){const v=$('#view');if(!S.stats){v.innerHTML='';return}v.style.animation='none';void v.offsetWidth;v.style.animation='';
- v.innerHTML=S.view==='leads'?vLeads():S.view==='bookings'?vBookings():S.view==='visitors'?vVisitors():vOverview();
+ const f={overview:vOverview,live:vLive,visitors:vVisitors,sources:vSources,pages:vPages,audience:vAudience,leads:vLeads,bookings:vBookings}[S.view]||vOverview;v.innerHTML=f();
  $$('#range button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===S.days));segInd();
  const ch=$('#chart');if(ch)areaChart(ch,S.stats.series);growBars();
  const q=$('#lq');if(q){q.value=S.lq;q.oninput=()=>{S.lq=q.value;const pos=q.selectionStart;render();const n=$('#lq');n.focus();n.setSelectionRange(pos,pos)}}
- $('#live span').textContent=t('online')(nf(S.stats.active))}
-function vOverview(){const s=S.stats,k=s.kpi,se=s.series;
- const K=[[t('kUnique'),k.unique,k.uniquePrev,se.map(x=>x.unique),'#A78BFA'],[t('kVisits'),k.visits,k.visitsPrev,se.map(x=>x.visits),'#22D3EE'],[t('kViews'),k.pageviews,null,null,'#38BDF8'],
-  [t('kLeads'),k.leads,k.leadsPrev,se.map(x=>x.leads),'#34D399'],[t('kBookings'),k.bookings,k.bookingsPrev,se.map(x=>x.bookings),'#F59E0B'],[t('kConv'),k.conv+'%',null,null,'#F472B6']];
+ const sq=$('#sq');if(sq){sq.value=S.sess.f.q;sq.oninput=()=>{clearTimeout(sq.t);sq.t=setTimeout(async()=>{S.sess.f.q=sq.value;await loadSessions(false,true);const pos=sq.selectionStart;render();const n=$('#sq');n.focus();n.setSelectionRange(pos,pos)},350)}}
+ liveBadge()}
+function kpiStrip(){const s=S.stats,k=s.kpi,p=s.prev,se=s.series;
+ const K=[[t('kUsers'),nf(k.users),delta(k.users,p.users),spark(se.map(x=>x.users),'#A78BFA')],[t('kSessions'),nf(k.sessions),delta(k.sessions,p.sessions),spark(se.map(x=>x.sessions),'#22D3EE')],
+  [t('kViews'),nf(k.pageviews),delta(k.pageviews,p.pageviews),spark(se.map(x=>x.pageviews),'#38BDF8')],[t('kPps'),k.pps,delta(k.pps,p.pps),''],
+  [t('kDur'),fmtDur(k.avgDur),delta(k.avgDur,p.avgDur),''],[t('kBounce'),k.bounce+'%',delta(k.bounce,p.bounce,true),`<span class="hint">${esc(t('hBounce'))}</span>`],
+  [t('kWa'),nf(k.wa),delta(k.wa,p.wa),''],[t('kConv'),k.conv+'%',delta(k.conv,p.conv),`<span class="hint">${nf(k.leads)} ${esc(t('kLeads'))} · ${nf(k.bookings)} ${esc(t('kBookings'))}</span>`]];
+ return `<section class="kpis k8">${K.map(([l,v,d,x])=>`<div class="kpi"><small>${esc(l)}</small><b>${esc(v)}</b>${d}${x}</div>`).join('')}</section>`}
+function srcTable(rows,compact,nof){if(!rows.length)return `<div class="empty">${esc(t('none'))}</div>`;const mx=rows[0].sessions||1;
+ return `<div class="tw"><table class="tbl dt"><thead><tr><th>${esc(t('cSource'))}</th><th class="num">${esc(t('cSessions'))}</th><th class="num">${esc(t('cUsers'))}</th>${compact?'':`<th class="num">${esc(t('cNewPct'))}</th>`}<th class="num">${esc(t('cPps'))}</th><th class="num">${esc(t('cDur'))}</th>${compact?'':`<th class="num">${esc(t('cBounce'))}</th><th class="num">${esc(t('cWa'))}</th>`}<th class="num">${esc(t('cConvs'))}</th>${compact?'':`<th class="num">${esc(t('cConvR'))}</th>`}</tr></thead><tbody>
+ ${rows.map(r=>`<tr class="${nof?'':'click'}" ${nof?'':`data-fsrc="${esc(r.k)}"`}><td><span class="src">${sico(r.k)}<span>${esc(r.k)}</span></span></td><td class="num">${nf(r.sessions)}${meter(r.sessions/mx*100)}</td><td class="num">${nf(r.users)}</td>${compact?'':`<td class="num">${r.newPct}%</td>`}<td class="num">${r.pps}</td><td class="num">${fmtDur(r.avgDur)}</td>${compact?'':`<td class="num">${r.bounce}%</td><td class="num">${r.wa||'—'}</td>`}<td class="num">${r.conv||'—'}</td>${compact?'':`<td class="num">${r.convRate}%</td>`}</tr>`).join('')}</tbody></table></div>`}
+function sessRows(list){return `<div class="tw stbl"><table class="tbl dt"><thead><tr><th>${esc(t('cWhen'))}</th><th>${esc(t('cVisitor'))}</th><th>${esc(t('cSource'))}</th><th>${esc(t('cLoc'))}</th><th>${esc(t('cDevice'))}</th><th class="num">${esc(t('cPagesN'))}</th><th class="num">${esc(t('cDur'))}</th><th>${esc(t('cPath'))}</th><th>${esc(t('cActions'))}</th></tr></thead><tbody>
+ ${list.map(s=>`<tr class="click" data-sess="${esc(s.sid)}"><td><span class="cell2"><span class="mono">${esc(fmtT(s.start))}</span><span class="sub2">${esc(fmtD(s.start,{day:'numeric',month:'short'}))}</span></span></td><td><span class="cell2"><span class="mono">${esc(shortId(s.vid))}</span><span>${typeChip(s)}</span></span></td><td>${srcCell(s)}</td><td>${locCell(s)}</td><td>${devCell(s)}</td><td class="num">${s.n}</td><td class="num">${fmtDur(s.dur)}</td><td>${pathCell(s)}</td><td><div class="meta" style="display:flex;gap:4px;flex-wrap:wrap">${actChips(s)}</div></td></tr>`).join('')}</tbody></table></div>
+ <div class="scards">${list.map(s=>`<div class="sc2" data-sess="${esc(s.sid)}"><div class="h">${sico(s.src)}<b>${esc(s.src)}</b>${typeChip(s)}<span class="sub2 mono">${esc(fmtD(s.start))}</span></div>
+  <div class="meta"><span class="chip2">${esc([s.country,s.city].filter(Boolean).join(' · ')||'—')}</span><span class="chip2">${esc(devName(s.device))}${s.os?' · '+esc(s.os):''}</span><span class="chip2">${s.n} ${esc(t('cPagesN'))}</span><span class="chip2">${esc(fmtDur(s.dur))}</span>${actChips(s)}</div>${pathCell(s)}</div>`).join('')}</div>`}
+function vOverview(){const s=S.stats;const live=(S.live&&S.live.items)||[];
  const up=S.bookings.filter(b=>b.status!=='cancelled'&&b.date>=todayISO()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
- const dev=s.devices,dt=dev.reduce((a,b)=>a+b.v,0)||1,DC=['#22D3EE','#A78BFA','#F59E0B','#34D399','#F472B6'];
- const hm=Math.max(1,...s.hours);
- return `<section class="kpis">${K.map(([l,v,p,sp,c],i)=>`<div class="kpi"><small>${esc(l)}</small><b>${typeof v==='number'?nf(v):esc(v)}</b>${p!=null?delta(typeof v==='number'?v:0,p):i===5?delta(k.conv,k.convPrev):'<span class="d eq">'+esc(t('ppv'))+' '+k.pagesPerVisit+'</span>'}${sp?spark(sp,c):''}</div>`).join('')}</section>
- <section class="grid">
-  <div class="card w12"><div class="ch"><h3>${esc(t('chVisits'))}</h3><div class="legend"><span><i style="background:#22D3EE"></i>${esc(t('sVisits'))}</span><span><i style="background:#A78BFA"></i>${esc(t('sUnique'))}</span></div></div><div class="cb"><div class="chart" id="chart"></div></div></div>
-  <div class="card w4"><div class="ch"><h3>${esc(t('chSources'))}</h3></div><div class="cb">${bars(s.sources,{icon:1})}</div></div>
-  <div class="card w4"><div class="ch"><h3>${esc(t('chCountries'))}</h3></div><div class="cb">${bars(s.countries)}</div></div>
-  <div class="card w4"><div class="ch"><h3>${esc(t('chDevices'))}</h3></div><div class="cb">${dev.length?`<div class="stack">${dev.map((d,i)=>`<i style="flex:${d.v};background:${DC[i%5]}"></i>`).join('')}</div><div class="bars">${dev.map((d,i)=>`<div class="bar"><span class="n"><em style="background:${DC[i%5]}"></em><span>${esc(d.k)}</span></span><span class="v">${nf(d.v)}<small>${Math.round(d.v/dt*100)}%</small></span></div>`).join('')}</div>`:`<div class="empty">${esc(t('none'))}</div>`}
-   <div style="margin-top:18px"><div class="ch" style="padding:0 0 10px;border:0"><h3>${esc(t('chHours'))}</h3><span class="sub">${esc(s.tz)}</span></div><div class="hours">${s.hours.map((h,i)=>`<i title="${i}:00 · ${h}" style="opacity:${(.08+h/hm*.92).toFixed(2)}"></i>`).join('')}</div><div class="hlab"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div></div></div>
-  <div class="card w8"><div class="ch"><h3>${esc(t('chLatestL'))}</h3><button class="btn btn-sm" data-see="leads">${esc(t('seeAll'))}</button></div><div class="mini">${S.leads.slice(0,6).map(l=>`<div data-open="${esc(l.id)}" data-kind="leads"><b>${esc(l.name)}</b><span class="r">${statusPill(l.status)}</span><small>${esc([l.services.join('، '),l.country,l.msg].filter(Boolean).join(' · ')||l.phone)}</small><small class="r">${esc(fmtD(l.at))}</small></div>`).join('')||`<div class="empty" style="display:block;cursor:default">${esc(t('noneL'))}</div>`}</div></div>
+ return kpiStrip()+`<section class="grid">
+  ${card('w8',t('chTraffic'),'<div class="chart" id="chart"></div>',`<div class="legend"><span><i style="background:#22D3EE"></i>${esc(t('sSessions'))}</span><span><i style="background:#A78BFA"></i>${esc(t('sUsers'))}</span></div>`)}
+  ${card('w4',t('chChannels'),donut(s.channels,k=>CH_COL[k]||'#22D3EE',chName))}
+  ${card('w8',t('chTopSrc'),srcTable(s.sources.slice(0,7),true),`<button class="btn btn-sm" data-see="sources">${esc(t('seeAll'))}</button>`)}
+  ${card('w4',t('chLiveMini'),live.length?`<div class="mini">${live.slice(0,5).map(x=>`<div data-sess="${esc(x.sid)}"><b>${sico(x.src)} ${esc(pName(x.cur||x.exit))}</b><span class="r"><span class="chip2 ok"><span class="dot"></span>${esc(fmtDur(x.onSite))}</span></span><small>${esc([x.src,x.country,devName(x.device)].filter(Boolean).join(' · '))}</small><small class="r">${x.n} ${esc(t('cPagesN'))}</small></div>`).join('')}</div>`:`<div class="empty">${esc(t('noneLive'))}</div>`,`<button class="btn btn-sm" data-see="live">${esc(t('seeAll'))}</button>`).replace('<div class="cb">','<div class="cb" style="padding:0">')}
+  ${card('w12',t('chLatestS'),s.latest.sessions.length?sessRows(s.latest.sessions):`<div class="empty">${esc(t('none'))}</div>`,`<button class="btn btn-sm" data-see="visitors">${esc(t('seeAll'))}</button>`).replace('<div class="cb">','<div class="cb" style="padding:0">')}
+  ${card('w4',t('chPages'),bars(s.pages.slice(0,6).map(p=>({k:p.k,v:p.views})),{map:pName}))}
+  ${card('w4',t('chCountries'),bars(s.countries.slice(0,6).map(c=>({k:c.k,v:c.sessions}))))}
+  ${card('w4',t('chDevices'),donut(s.devices,k=>({Mobile:'#22D3EE',Desktop:'#A78BFA',Tablet:'#F59E0B'}[k]||'#71717A'),devName))}
+  <div class="card w8"><div class="ch"><h3>${esc(t('chLatestL'))}</h3><button class="btn btn-sm" data-see="leads">${esc(t('seeAll'))}</button></div><div class="mini">${S.leads.slice(0,6).map(l=>`<div data-open="${esc(l.id)}" data-kind="leads"><b>${esc(l.name)}</b><span class="r">${statusPill(l.status)}</span><small>${esc([(l.services||[]).join('، '),l.country,l.src,l.msg].filter(Boolean).join(' · ')||l.phone)}</small><small class="r">${esc(fmtD(l.at))}</small></div>`).join('')||`<div class="empty" style="display:block;cursor:default">${esc(t('noneL'))}</div>`}</div></div>
   <div class="card w4"><div class="ch"><h3>${esc(t('chNextB'))}</h3><button class="btn btn-sm" data-see="bookings">${esc(t('seeAll'))}</button></div><div class="mini">${up.map(b=>`<div data-open="${esc(b.id)}" data-kind="bookings"><b>${esc(b.name)}</b><span class="r">${statusPill(b.status)}</span><small>${esc(dayLabel(b.date))}</small><small class="r mono ltr">${esc(b.time)}</small></div>`).join('')||`<div class="empty" style="display:block;cursor:default">${esc(t('noneB'))}</div>`}</div></div>
-  <div class="card w6"><div class="ch"><h3>${esc(t('chPages'))}</h3></div><div class="cb">${bars(s.pages,{map:k=>k.replace('#/','/')})}</div></div>
-  <div class="card w6"><div class="ch"><h3>${esc(t('chLeadSrc'))}</h3></div><div class="cb">${bars(s.leadSources,{icon:1})}</div></div>
  </section>`}
+function vLive(){const L=(S.live&&S.live.items)||[];const now=Date.now();
+ const bySrc=new Map();L.forEach(x=>bySrc.set(x.src,(bySrc.get(x.src)||0)+1));const byPage=new Map();L.forEach(x=>{const k=x.cur||x.exit;byPage.set(k,(byPage.get(k)||0)+1)});
+ return `<div class="livehero"><span class="dot" style="width:14px;height:14px"></span><b>${nf(L.length)}</b><p>${esc(t('online')(''))}</p>
+  <div style="margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap">${[...bySrc].map(([k,v])=>`<span class="chip2">${sico(k)} ${esc(k)} · ${v}</span>`).join('')}</div></div>
+ ${L.length?`<div class="lgrid">${L.map(x=>`<div class="lc" data-sess="${esc(x.sid)}"><div class="h">${sico(x.src)}<b>${esc(x.src)}${x.app?` <span class="sub2">· ${esc(t('inApp'))}</span>`:''}</b>${typeChip(x)}</div>
+  <div class="now"><span class="dot"></span><span class="sub2">${esc(t('nowOn'))}</span><b style="font-weight:500">${esc(pName(x.cur||x.exit))}</b><span class="sub2 mono" style="margin-inline-start:auto">${esc(ago(x.last))}</span></div>
+  <div class="meta"><span class="chip2">${esc([x.country,x.city].filter(Boolean).join(' · ')||'—')}</span><span class="chip2">${esc(devName(x.device))}${x.os?' · '+esc(x.os):''}</span><span class="chip2">${esc(fmtDur(x.onSite))} ${esc(t('onSite'))}</span><span class="chip2">${x.n} ${esc(t('cPagesN'))}</span>${x.wa?`<span class="chip2 wa"><svg><use href="#i-wa"/></svg>${x.wa}</span>`:''}</div></div>`).join('')}</div>
+  <section class="grid">${card('w6',t('chPages'),bars([...byPage].sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v})),{map:pName}))}${card('w6',t('chSources'),bars([...bySrc].sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v})),{icon:1}))}</section>`
+  :`<div class="card w12"><div class="empty" style="padding:60px 16px">${esc(t('noneLive'))}</div></div>`}`}
+function vVisitors(){const s=S.stats,f=S.sess.f,it=S.sess.items;
+ const opt=(k,all,list,map)=>`<select data-f="${k}"><option value="">${esc(all)}</option>${list.map(x=>`<option value="${esc(x)}" ${f[k]===x?'selected':''}>${esc(map?map(x):x)}</option>`).join('')}</select>`;
+ const chs=['social','search','direct','paid','messaging','referral','ai'];
+ return `<div class="tools"><div class="chips"><button data-fch="" aria-pressed="${!f.ch}">${esc(t('allCh'))}</button>${chs.filter(c=>s.channels.some(x=>x.k===c)||f.ch===c).map(c=>`<button data-fch="${c}" aria-pressed="${f.ch===c}"><i style="width:8px;height:8px;border-radius:50%;background:${CH_COL[c]};display:inline-block"></i>${esc(chName(c))}<b>${nf((s.channels.find(x=>x.k===c)||{}).v||0)}</b></button>`).join('')}</div></div>
+ <div class="filters"><label class="search" style="max-width:300px"><svg><use href="#i-search"/></svg><input id="sq" placeholder="${esc(t('searchS'))}"></label>
+  ${opt('src',t('allSrc'),s.sources.map(x=>x.k))}${opt('dev',t('allDev'),s.devices.map(x=>x.k),devName)}${opt('country',t('allCountry'),s.countries.map(x=>x.k).filter(x=>x!=='—'))}
+  <select data-f="type"><option value="">${esc(t('allType'))}</option><option value="new" ${f.type==='new'?'selected':''}>${esc(t('onlyNew'))}</option><option value="returning" ${f.type==='returning'?'selected':''}>${esc(t('onlyRet'))}</option></select>
+  <label class="ck"><input type="checkbox" data-f="conv" ${f.conv?'checked':''}>${esc(t('onlyConv'))}</label>
+  <span class="sub2" style="margin-inline-start:auto">${esc(t('ofTotal')(nf(it.length),nf(S.sess.total)))}</span>
+  <a class="btn btn-sm" href="/api/admin/export/sessions.csv?days=${S.days}"><svg><use href="#i-dl"/></svg>${esc(t('export'))}</a></div>
+ <div class="card w12">${it.length?sessRows(it)+(it.length<S.sess.total?`<div class="more"><button class="btn" data-act="more">${esc(t('loadMore'))}</button></div>`:''):`<div class="empty" style="padding:50px 16px">${esc(S.sess.loading?'…':t('noneS'))}</div>`}</div>`}
+function vSources(){const s=S.stats;
+ return `<section class="grid">${card('w4',t('chChannels'),donut(s.channels,k=>CH_COL[k]||'#22D3EE',chName))}
+  ${card('w8',t('chSources'),srcTable(s.sources,false)).replace('<div class="cb">','<div class="cb" style="padding:0">')}
+  ${card('w4',t('chApps'),bars(s.apps,{icon:1}))}${card('w4',t('chRefs'),bars(s.referrers))}${card('w4',t('chLeadSrc'),bars(s.leadSources,{icon:1}))}
+  ${card('w12',t('chCamp'),s.campaigns.length?srcTable(s.campaigns,false,1):`<div class="empty">${esc(lang==='ar'?'ما في حملات بعد. حط ?utm_source=instagram&utm_campaign=اسم_الحملة على روابط إعلاناتك لتظهر هون.':'No campaigns yet. Add ?utm_source=instagram&utm_campaign=name to your ad links to see them here.')}</div>`).replace('<div class="cb">',s.campaigns.length?'<div class="cb" style="padding:0">':'<div class="cb">')}
+ </section>`}
+function vPages(){const s=S.stats,P=s.pages,mx=P.length?P[0].views:1;
+ const ptab=P.length?`<div class="tw"><table class="tbl dt"><thead><tr><th>${esc(t('cPage'))}</th><th class="num">${esc(t('cViews'))}</th><th class="num">${esc(t('cSessions'))}</th><th class="num">${esc(t('cTime'))}</th><th class="num">${esc(t('cScroll'))}</th><th class="num">${esc(t('cEntries'))}</th><th class="num">${esc(t('cExits'))}</th><th class="num">${esc(t('cExitR'))}</th></tr></thead><tbody>
+  ${P.map(p=>`<tr><td><span class="cell2"><b style="font-weight:500">${esc(pName(p.k))}</b><span class="sub2 mono ltr" style="text-align:start">${esc(p.k.replace('#/','/'))}</span></span></td><td class="num">${nf(p.views)}${meter(p.views/mx*100)}</td><td class="num">${nf(p.sessions)}</td><td class="num">${fmtDur(p.avgTime)}</td><td class="num">${p.scroll?p.scroll+'%':'—'}</td><td class="num">${nf(p.entries)}</td><td class="num">${nf(p.exits)}</td><td class="num">${p.exitRate}%</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${esc(t('none'))}</div>`;
+ const ev=s.events.length?`<div class="tw"><table class="tbl dt"><thead><tr><th>${esc(t('cEvent'))}</th><th>${esc(t('cLabel'))}</th><th class="num">${esc(t('cCount'))}</th><th class="num">${esc(t('cSessions'))}</th></tr></thead><tbody>${s.events.map(e=>`<tr><td>${e.name==='whatsapp'?'<span class="chip2 wa"><svg><use href="#i-wa"/></svg></span> ':''}${esc(evName(e.name))}</td><td style="white-space:normal;max-width:300px">${esc(e.label||'—')}</td><td class="num">${nf(e.n)}</td><td class="num">${nf(e.sessions)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${esc(t('none'))}</div>`;
+ const jr=s.journeys.length?`<div class="bars">${s.journeys.map(j=>`<div class="bar"><span class="n" style="white-space:normal"><span>${esc(j.k.split(' → ').map(pName).join(lang==='ar'?'  ←  ':'  →  '))}</span></span><span class="v">${nf(j.v)}</span></div>`).join('')}</div>`:`<div class="empty">${esc(t('none'))}</div>`;
+ return `<section class="grid">${card('w12',t('chPages'),ptab).replace('<div class="cb">','<div class="cb" style="padding:0">')}
+  ${card('w6',t('chEntries'),bars(s.entries,{map:pName}))}${card('w6',t('chExits'),bars(s.exits,{map:pName}))}
+  ${card('w6',t('chDurations'),hist(s.durations,['0-10s','10-30s','30s-1m','1-3m','3-10m','10m+']))}${card('w6',t('chDepth'),hist(s.depth,['1','2','3','4-5','6+']))}
+  ${card('w6',t('chEvents'),ev).replace('<div class="cb">','<div class="cb" style="padding:0">')}${card('w6',t('chJourneys'),jr)}
+ </section>`}
+function vAudience(){const s=S.stats,C=s.countries;const hm=Math.max(1,...s.heat.flat());
+ const ctab=C.length?`<div class="tw"><table class="tbl dt"><thead><tr><th>${esc(t('cCountry'))}</th><th class="num">${esc(t('cSessions'))}</th><th class="num">${esc(t('cUsers'))}</th><th class="num">${esc(t('cPps'))}</th><th class="num">${esc(t('cDur'))}</th><th class="num">${esc(t('cConvs'))}</th></tr></thead><tbody>${C.map(c=>`<tr><td>${esc(c.k)}</td><td class="num">${nf(c.sessions)}${meter(c.sessions/(C[0].sessions||1)*100)}</td><td class="num">${nf(c.users)}</td><td class="num">${c.pps}</td><td class="num">${fmtDur(c.avgDur)}</td><td class="num">${c.conv||'—'}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${esc(t('none'))}</div>`;
+ const heat=`<div class="heat"><span></span>${Array.from({length:24},(_,h)=>`<span style="text-align:center">${h%3===0?String(h).padStart(2,'0'):''}</span>`).join('')}${s.heat.map((row,d)=>`<span>${esc(t('wd')[d])}</span>${row.map((v,h)=>`<i title="${esc(t('wd')[d])} ${h}:00 · ${v}" style="opacity:${(.06+v/hm*.94).toFixed(2)}"></i>`).join('')}`).join('')}</div><div class="sub2" style="margin-top:8px">${esc(s.tz)}</div>`;
+ return `<section class="grid">${card('w8',t('chCountries'),ctab).replace('<div class="cb">','<div class="cb" style="padding:0">')}${card('w4',t('chCities'),bars(s.cities))}
+  ${card('w4',t('chType'),donut(s.visitorType,k=>k==='new'?'#22D3EE':'#A78BFA',k=>k==='new'?t('newV'):t('retV')))}${card('w4',t('chDevices'),donut(s.devices,k=>({Mobile:'#22D3EE',Desktop:'#A78BFA',Tablet:'#F59E0B'}[k]||'#71717A'),devName))}${card('w4',t('chLangs'),bars(s.langs,{map:k=>k==='ar'?'العربية':k==='en'?'English':k}))}
+  ${card('w4',t('chOs'),bars(s.os))}${card('w4',t('chBr'),bars(s.browsers))}${card('w4',t('chScreens'),bars(s.screens))}
+  ${card('w12',t('chHeat'),heat)}
+ </section>`}
+/* ---------- session drawer ---------- */
+async function openSession(sid){let j;try{j=await api('/api/admin/session/'+encodeURIComponent(sid)).then(r=>r.ok?r.json():null)}catch(e){}if(!j)return;
+ const s=j.session,v=j.visitor,d=$('#drawer');d.classList.add('wide');
+ const items=[];s.pages.forEach((p,i)=>items.push({type:'p',at:p.at,p,i}));s.events.forEach(e=>items.push({type:'e',at:e.at,e}));items.sort((a,b)=>a.at-b.at||(a.type==='p'?-1:1));
+ const kv=[[t('kSrc'),s.src+(s.app?' · '+t('inApp')+' ('+s.app+')':'')],[t('kCh'),chName(s.ch)],[t('kRef'),s.refUrl||s.ref],[t('kCamp'),[s.camp,s.med,s.term,s.cont].filter(Boolean).join(' · ')],
+  [t('kLoc'),[s.country,s.city].filter(Boolean).join(' · ')],[t('kDev'),devName(s.device)],[t('kOsBr'),[s.os,s.br].filter(Boolean).join(' · ')],[t('kScreen'),s.screen?'\u2066'+s.screen+'\u2069':''],[t('kConn'),s.conn],[t('kLang'),s.lang==='ar'?'العربية':s.lang==='en'?'English':s.lang],[t('kTz'),s.tz],
+  [t('kStart'),fmtD(s.start,{dateStyle:'full',timeStyle:'short'})],[t('kVid'),shortId(s.vid)]];
+ const linked=[...v.leads.map(l=>({k:'leads',x:l})),...v.bookings.map(b=>({k:'bookings',x:b}))];
+ d.innerHTML=`<div class="dh"><h3>${esc(t('dSession'))} <span class="mono sub2">${esc(shortId(s.vid))}</span></h3>${typeChip(s)}<button class="btn ib" data-close aria-label="close"><svg><use href="#i-x"/></svg></button></div>
+ <div class="db">
+  <div style="display:flex;gap:6px;flex-wrap:wrap">${sico(s.src)}<b style="font-weight:500">${esc(s.src)}</b>${actChips({live:s.live,conv:s.conv.length,wa:s.events.filter(e=>e.name==='whatsapp').length,clicks:s.events.length,bounce:s.bounce})}</div>
+  <div class="sumrow"><div><small>${esc(t('dDur'))}</small><b>${esc(fmtDur(s.dur))}</b></div><div><small>${esc(t('cPagesN'))}</small><b>${s.pages.length}</b></div><div><small>${esc(t('kClicks'))}</small><b>${s.events.length}</b></div><div><small>${esc(t('visitsN'))}</small><b>${v.sessions}</b></div></div>
+  <div class="sect">${esc(t('dJourney'))}</div>
+  <div class="tl">${items.map(it=>it.type==='p'?`<div class="tli"><div class="r1"><b>${esc(pName(it.p.path))}</b><span class="sub2 mono ltr">${esc(it.p.path.replace('#/','/'))}</span><span class="tm">${esc(fmtT(it.at))}</span></div><div class="sb"><span>${esc(t('spent'))} <b class="mono" style="color:var(--t1);font-weight:500">${esc(fmtDur(it.p.dur))}</b></span>${it.p.scroll?`<span>${esc(t('scrolled'))} ${it.p.scroll}%</span>${meter(it.p.scroll)}`:''}</div></div>`
+   :`<div class="tli ev ${it.e.name==='whatsapp'?'':'o'}"><div class="r1">${it.e.name==='whatsapp'?'<span class="chip2 wa"><svg><use href="#i-wa"/></svg></span>':''}<span>${esc(evName(it.e.name))}</span>${it.e.label?`<span class="sub2">“${esc(it.e.label)}”</span>`:''}<span class="tm">${esc(fmtT(it.at))}</span></div></div>`).join('')}</div>
+  <div class="sect">${esc(t('dInfo'))}</div>
+  <div class="kv">${kv.filter(r=>r[1]).map(([k,val])=>`<div><small>${esc(k)}</small><span>${esc(val)}</span></div>`).join('')}</div>
+  ${linked.length?`<div class="sect">${esc(t('dLinked'))}</div><div class="hist2">${linked.map(({k,x})=>`<div data-open="${esc(x.id)}" data-kind="${k}"><b style="font-weight:500">${esc(x.name)} · ${esc(k==='leads'?t('vLeads'):t('vBookings'))}</b><span>${statusPill(x.status)}</span><small>${esc(x.phone)}</small><small class="mono">${esc(fmtD(x.at))}</small></div>`).join('')}</div>`:''}
+  <div class="sect">${esc(t('dVisitor'))} <span class="sub2">· ${esc(t('firstSeen'))} ${esc(fmtD(v.first,{day:'numeric',month:'short',year:'numeric'}))} · ${esc(t('totalTime'))} ${esc(fmtDur(v.time))}</span></div>
+  <div class="hist2">${v.history.map(h=>`<div data-sess="${esc(h.sid)}" class="${h.sid===s.sid?'cur':''}"><span class="src">${sico(h.src)}<span>${esc(h.src)}</span></span><small class="mono">${esc(fmtD(h.start))}</small><small>${h.n} ${esc(t('cPagesN'))} · ${esc(fmtDur(h.dur))} · ${esc(pName(h.entry))}</small><span style="display:flex;gap:4px">${h.conv?`<span class="chip2 ok"><svg><use href="#i-check"/></svg></span>`:''}${h.wa?`<span class="chip2 wa"><svg><use href="#i-wa"/></svg>${h.wa}</span>`:''}</span></div>`).join('')}</div>
+ </div>`;
+ const sc=$('#scrim');sc.hidden=false;requestAnimationFrame(()=>{sc.classList.add('on');d.classList.add('on')});d.setAttribute('aria-hidden','false');S.open={kind:'session',id:sid};d.querySelector('.db').scrollTop=0}
+/* ---------- leads & bookings ---------- */
 function filteredLeads(){const q=S.lq.trim().toLowerCase();return S.leads.filter(l=>(S.lf==='all'||l.status===S.lf)&&(!q||[l.name,l.phone,l.msg,l.country,l.email,(l.services||[]).join(' ')].join(' ').toLowerCase().includes(q)))}
 function vLeads(){const L=filteredLeads(),cnt=s=>S.leads.filter(l=>s==='all'||l.status===s).length;
  return `<div class="tools"><label class="search"><svg><use href="#i-search"/></svg><input id="lq" placeholder="${esc(t('search'))}"></label>
@@ -446,30 +689,19 @@ function vBookings(){const td=todayISO();let B=S.bookings.slice();
  <div class="card w12">${groups.length?groups.map(g=>`<div class="bgroup"><h4>${esc(dayLabel(g.d))} · <span class="mono">${esc(g.d)}</span></h4>${g.items.map(b=>`<div class="brow" data-open="${esc(b.id)}" data-kind="bookings"><div class="t">${esc(b.time)}</div><div><b>${esc(b.name)}</b> ${statusPill(b.status)}<small class="mono ltr" style="text-align:start">${esc(b.phone)}${b.tz?' · '+esc(b.tz):''}</small></div>
   <div class="qa">${b.status!=='confirmed'?`<button class="btn btn-sm" data-qs="confirmed" data-kind="bookings" data-id="${esc(b.id)}">${esc(t('st').confirmed)}</button>`:''}${b.status!=='done'?`<button class="btn btn-sm" data-qs="done" data-kind="bookings" data-id="${esc(b.id)}">${esc(t('st').done)}</button>`:''}<a class="btn btn-sm" href="${esc(waLink(b.phone,b.name))}" target="_blank" rel="noopener" style="color:#25D366"><svg><use href="#i-wa"/></svg></a></div></div>`).join('')}</div>`).join('')
  :`<div class="empty">${esc(t('noneB'))}</div>`}</div>`}
-function vVisitors(){const s=S.stats,k=s.kpi;
- return `<section class="kpis">${[[t('kUnique'),nf(k.unique)],[t('newV'),nf(k.newVisitors)],[t('kVisits'),nf(k.visits)],[t('kViews'),nf(k.pageviews)],[t('ppv'),k.pagesPerVisit],[t('kConv'),k.conv+'%']].map(([l,v])=>`<div class="kpi"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('')}</section>
- <section class="grid">
-  <div class="card w12"><div class="ch"><h3>${esc(t('chVisits'))}</h3><div class="legend"><span><i style="background:#22D3EE"></i>${esc(t('sVisits'))}</span><span><i style="background:#A78BFA"></i>${esc(t('sUnique'))}</span></div></div><div class="cb"><div class="chart" id="chart"></div></div></div>
-  <div class="card"><div class="ch"><h3>${esc(t('chSources'))}</h3></div><div class="cb">${bars(s.sources,{icon:1})}</div></div>
-  <div class="card"><div class="ch"><h3>${esc(t('chCountries'))}</h3></div><div class="cb">${bars(s.countries)}</div></div>
-  <div class="card w4"><div class="ch"><h3>${esc(t('chOs'))}</h3></div><div class="cb">${bars(s.os)}</div></div>
-  <div class="card w4"><div class="ch"><h3>${esc(t('chBr'))}</h3></div><div class="cb">${bars(s.browsers)}</div></div>
-  <div class="card w4"><div class="ch"><h3>${esc(t('chLangs'))}</h3></div><div class="cb">${bars(s.langs,{map:k=>k==='ar'?'العربية':k==='en'?'English':k})}</div></div>
-  <div class="card"><div class="ch"><h3>${esc(t('chPages'))}</h3></div><div class="cb">${bars(s.pages,{map:k=>k.replace('#/','/')})}</div></div>
-  <div class="card"><div class="ch"><h3>${esc(t('chCamp'))}</h3></div><div class="cb">${bars(s.campaigns)}</div></div>
- </section>`}
-/* ---------- drawer ---------- */
 function openItem(kind,id){const list=kind==='leads'?S.leads:S.bookings,x=list.find(i=>i.id===id);if(!x)return;
  const stl=kind==='leads'?['new','contacted','won','lost']:['new','confirmed','done','cancelled'];
- const rows=kind==='leads'?[[t('cDate'),fmtD(x.at,{dateStyle:'full',timeStyle:'short'})],[t('cName'),x.name],[t('cPhone'),x.phone],[t('cEmail'),x.email],[t('cCountry'),x.country],[t('cField'),x.field],[t('cSvc'),(x.services||[]).join('، ')],[t('cPkg'),x.pkg+(x.sup?' · '+t('support'):'')],[t('cMsg'),x.msg],[t('cSrc'),x.src],[t('cPage'),x.page],[t('cLang'),x.lang],[t('cTz'),x.tz]]
-  :[[t('cDate'),dayLabel(x.date)+' · '+x.date],[t('cTime'),x.time],[t('cName'),x.name],[t('cPhone'),x.phone],[t('cTz'),x.tz],[t('cSrc'),x.src],[t('cLang'),x.lang],['',t('st').new+': '+fmtD(x.at)]];
- const d=$('#drawer');d.innerHTML=`<div class="dh"><h3>${esc(x.name)}</h3>${statusPill(x.status)}<button class="btn ib" data-close aria-label="close"><svg><use href="#i-x"/></svg></button></div>
+ const rows=kind==='leads'?[[t('cDate'),fmtD(x.at,{dateStyle:'full',timeStyle:'short'})],[t('cName'),x.name],[t('cPhone'),x.phone],[t('cEmail'),x.email],[t('cCountry'),x.country],[t('cField'),x.field],[t('cSvc'),(x.services||[]).join('، ')],[t('cPkg'),x.pkg+(x.sup?' · '+t('support'):'')],[t('cMsg'),x.msg],[t('cSrc'),x.src],[t('cPg'),x.page],[t('cLang'),x.lang],[t('cTz'),x.tz]]
+  :[[t('cDate'),dayLabel(x.date)+' · '+x.date],[t('cTimeB'),x.time],[t('cName'),x.name],[t('cPhone'),x.phone],[t('cTz'),x.tz],[t('cSrc'),x.src],[t('cLang'),x.lang],['',t('st').new+': '+fmtD(x.at)]];
+ const d=$('#drawer');d.classList.remove('wide');d.innerHTML=`<div class="dh"><h3>${esc(x.name)}</h3>${statusPill(x.status)}<button class="btn ib" data-close aria-label="close"><svg><use href="#i-x"/></svg></button></div>
  <div class="db"><div class="stsel">${stl.map(s=>`<button class="st-${s}" data-qs="${s}" data-kind="${kind}" data-id="${esc(x.id)}" aria-pressed="${x.status===s}">${statusPill(s)}</button>`).join('')}</div>
  <div class="kv">${rows.filter(r=>r[1]).map(([k,v])=>`<div><small>${esc(k)}</small><span class="${k===t('cPhone')?'mono ltr':''}" style="${k===t('cPhone')?'text-align:start':''}">${esc(v)}</span></div>`).join('')}</div>
+ ${x.vid?`<button class="btn" id="seeVisit"><svg><use href="#i-list"/></svg>${esc(t('openVisit'))}</button>`:''}
  <label style="display:grid;gap:6px;font-size:12.5px;color:var(--t2)">${esc(t('cNote'))}<textarea id="note" rows="4">${esc(x.note||'')}</textarea></label><button class="btn" id="saveNote">${esc(t('saveNote'))}</button></div>
  <div class="df"><a class="btn btn-ac" href="${esc(waLink(x.phone,x.name))}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${esc(t('wa'))}</a><a class="btn" href="tel:${esc(String(x.phone).replace(/[^\d+]/g,''))}"><svg><use href="#i-phone"/></svg>${esc(t('call'))}</a><button class="btn" data-copy="${esc(x.phone)}">${esc(t('copy'))}</button><button class="btn" id="delIt" style="margin-inline-start:auto;color:var(--bad)"><svg><use href="#i-trash"/></svg>${esc(t('del'))}</button></div>`;
  $('#saveNote').onclick=async()=>{const r=await api(`/api/admin/${kind}/${x.id}`,{method:'PATCH',body:JSON.stringify({note:$('#note').value})});if(r.ok){x.note=$('#note').value;toast(t('saved'))}};
  $('#delIt').onclick=async()=>{if(!confirm(t('delQ')))return;const r=await api(`/api/admin/${kind}/${x.id}`,{method:'DELETE'});if(r.ok){const i=list.indexOf(x);if(i>=0)list.splice(i,1);closeDrawer();badges();render()}};
+ const sv=$('#seeVisit');if(sv)sv.onclick=async()=>{try{const j=await api('/api/admin/sessions?days=365&limit=200&q='+encodeURIComponent(x.vid)).then(r=>r.json());const m=(j.items||[]).filter(s=>s.vid===x.vid).sort((a,b)=>Math.abs(a.start-x.at)-Math.abs(b.start-x.at))[0];if(m)openSession(m.sid);else toast(t('none'))}catch(e){}};
  const sc=$('#scrim');sc.hidden=false;requestAnimationFrame(()=>{sc.classList.add('on');d.classList.add('on')});d.setAttribute('aria-hidden','false');S.open={kind,id}}
 function closeDrawer(){const d=$('#drawer'),sc=$('#scrim');if(!d.classList.contains('on'))return;d.classList.remove('on');sc.classList.remove('on');d.setAttribute('aria-hidden','true');setTimeout(()=>sc.hidden=true,250);S.open=null}
 async function setStatus(kind,id,st){const r=await api(`/api/admin/${kind}/${id}`,{method:'PATCH',body:JSON.stringify({status:st})});if(!r.ok)return;
